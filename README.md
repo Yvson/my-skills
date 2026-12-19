@@ -10,7 +10,8 @@ Reusable [Agent Skills](https://agentskills.io/specification) — folders of ins
 | `java-spring-layered-cqrs-architecture` | Java/Spring Boot sibling: Modulith events, Spring Data JPA/Flyway, Spring Security JWT, Testcontainers. Includes runnable reference implementation. |
 | `java-quarkus-layered-cqrs-architecture` | Java/Quarkus sibling: Arc CDI + Reactive Messaging, Panache/Flyway, SmallRye JWT, DevServices. Includes runnable reference implementation. |
 | `python-flask-layered-cqrs-architecture` | Python/Flask sibling: hand-rolled handlers, SQLAlchemy/Alembic, Flask-JWT-Extended, Testcontainers. Includes runnable reference implementation. |
-| `typescript-nextjs-layered-cqrs-architecture` | TypeScript/React/Next.js frontend sibling (frontend-only): App Router composition split, hand-rolled mediator, TanStack Query/Zustand, Zod, MSW tests, offline-queue/saga/event-sourcing/micro-frontend options. No backend persistence/infra. |
+| `typescript-nextjs-architecture` | TypeScript/React/Next.js frontend sibling (frontend-only): App Router composition split, hand-rolled mediator, TanStack Query/Zustand, Zod, MSW tests, offline-queue/saga/event-sourcing/micro-frontend options. No backend persistence/infra. |
+| `typescript-angular-architecture` | TypeScript/Angular frontend sibling (frontend-only): standalone components + signals, bootstrapApplication/app.config composition split, hand-rolled mediator, HttpClient, Zod, HttpTestingController/MSW tests, offline-queue/saga/event-sourcing/micro-frontend options. No backend persistence/infra. |
 
 Copy-paste prompts for tools without skill loading live in `prompts/`.
 
