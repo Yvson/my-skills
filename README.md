@@ -27,6 +27,7 @@ Short, single-purpose skills for everyday writing and communication tasks. Each 
 | `pr-description` | Full PR body (summary, changes, testing, checklist) from the branch diff. |
 | `code-review-comment` | Review feedback ordered by severity (blocking/should-fix/nit) with `path:line` references and concrete fixes. |
 | `commit-message` | Conventional Commit message from the staged/unstaged diff, matching repo style. |
+| `commit-and-push` | Full stage-commit-push flow: safety checks, repo-matching message, push, verification. |
 | `release-notes` | Release notes for a version from git history between tags, with breaking-change upgrade notes. |
 | `adr-writer` | Architecture Decision Record (context, decision, alternatives, consequences). |
 | `postmortem-writer` | Blameless incident postmortem (timeline, impact, root cause, action items). |
@@ -98,6 +99,43 @@ Skills for regular Linux administration and daily terminal work. Each outputs ex
 | `linux-virtualization-helper` | libvirt/KVM lifecycle, snapshots, console access (VirtualBox noted). |
 | `linux-monitoring-helper` | Golden-signal health checks with thresholds and lightweight alerting. |
 | `linux-troubleshooting-report` | Ticket-ready report (checks table, root cause, fix, verification, prevention). |
+
+### Code, quality & career skills
+
+Skills for understanding code, generating artifacts, Git workflows, quality/security audits, and career communication.
+
+| Skill | Description |
+| --- | --- |
+| `explain-this-code` | Explain a snippet/function/file: purpose, flow, key parts, side effects, gotchas. |
+| `stack-trace-explainer` | Decode a crash: exception, failing frame, call chain, likely cause, fix direction. |
+| `unit-test-writer` | Unit tests for existing code in the project's framework/style (happy/edge/error paths). |
+| `regex-explainer` | Token-by-token regex breakdown with match examples and pitfalls. |
+| `regex-builder` | Build a regex from a description, with breakdown and test table. |
+| `sql-query-writer` | Write/explain SQL for a question and schema, dialect-aware, parameterized. |
+| `dockerfile-writer` | Production Dockerfile (multi-stage, pinned, non-root, healthcheck). |
+| `ci-workflow-writer` | CI workflow (GitHub Actions) with caching and least-privilege permissions. |
+| `mermaid-diagram-writer` | Mermaid flowchart/sequence/ER/state/class diagrams from descriptions or code. |
+| `git-conflict-resolver` | Resolve merge/rebase conflicts: both sides explained, markers removed, verified. |
+| `git-bisect-helper` | `git bisect` plan (verified bounds, automated test script, interpretation). |
+| `prompt-writer` | Reusable prompts (role, context, task, rules, output format, example). |
+| `skill-writer` | Create new Agent Skills in this repo's format with quality checks. |
+| `codebase-tour` | Repo map: entry points, layers, one traced request, where things live. |
+| `refactor-planner` | Behavior-preserving refactor in small green steps with rollback. |
+| `dependency-audit` | Vulnerable/outdated/abandoned dependency triage with upgrade actions. |
+| `meeting-agenda-writer` | Meeting agenda (goal, timed topics, pre-reads, decisions needed). |
+| `stakeholder-update` | Non-technical progress update (bottom line, impact, decisions needed). |
+| `performance-review-writer` | Evidence-based self-review (accomplishments, growth areas, goals). |
+| `feedback-message-writer` | Constructive feedback via situation-behavior-impact-request. |
+| `interview-prep` | Interview prep (likely questions, STAR stories, questions to ask, study plan). |
+| `summarizer` | TL;DR + key points + decisions/actions/caveats from long material. |
+| `daily-planner` | Prioritized day plan (top 3, time blocks, quick wins, deferrals). |
+| `instructions-writer` | Agent instruction files (AGENTS.md / .github/instructions) with scoped rules. |
+| `release-checklist` | Go/no-go release checklist (pre-release, publish, verify, rollback). |
+| `secret-scan-checklist` | Repo secret scan (gitleaks/trufflehog) with rotate-first remediation. |
+| `accessibility-audit` | WCAG 2.2 AA audit with criterion-cited findings and manual-check gaps. |
+| `tech-debt-tracker` | Tech debt catalog (cost of delay, interest, payoff effort, priority). |
+| `study-plan-writer` | Study plan in prerequisite order with checkpoints and time budget. |
+| `expense-report-writer` | Itemized expense report with exact totals and business purposes. |
 
 Copy-paste prompts for tools without skill loading live in `prompts/`.
 
