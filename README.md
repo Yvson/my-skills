@@ -13,6 +13,55 @@ Reusable [Agent Skills](https://agentskills.io/specification) — folders of ins
 | `typescript-nextjs-architecture` | TypeScript/React/Next.js frontend sibling (frontend-only): App Router composition split, hand-rolled mediator, TanStack Query/Zustand, Zod, MSW tests, offline-queue/saga/event-sourcing/micro-frontend options. No backend persistence/infra. |
 | `typescript-angular-architecture` | TypeScript/Angular frontend sibling (frontend-only): standalone components + signals, bootstrapApplication/app.config composition split, hand-rolled mediator, HttpClient, Zod, HttpTestingController/MSW tests, offline-queue/saga/event-sourcing/micro-frontend options. No backend persistence/infra. |
 
+### Daily developer skills
+
+Short, single-purpose skills for everyday writing and communication tasks. Each outputs paste-ready Markdown (or the requested artifact) with no preamble.
+
+| Skill | Description |
+| --- | --- |
+| `github-issue-markdown` | GitHub issue body in Markdown (`## Problem` / `## Solution` / acceptance criteria) from a bug, feature, or task description. |
+| `answer-to-markdown` | Convert the last answer (or pasted text) into clean standalone Markdown with headings, tables, and tagged code blocks. |
+| `changelog-pr-summary` | Summarize the branch diff in Keep a Changelog 1.1.0 format for a PR comment or `CHANGELOG.md`. |
+| `session-changes-summary` | Summarize all changes made in the current session (done/changed/verified/next) as a Kanban issue comment. |
+| `standup-update` | Daily standup message (yesterday/today/blockers) from session work or recent commits. |
+| `pr-description` | Full PR body (summary, changes, testing, checklist) from the branch diff. |
+| `code-review-comment` | Review feedback ordered by severity (blocking/should-fix/nit) with `path:line` references and concrete fixes. |
+| `commit-message` | Conventional Commit message from the staged/unstaged diff, matching repo style. |
+| `release-notes` | Release notes for a version from git history between tags, with breaking-change upgrade notes. |
+| `adr-writer` | Architecture Decision Record (context, decision, alternatives, consequences). |
+| `postmortem-writer` | Blameless incident postmortem (timeline, impact, root cause, action items). |
+| `rca-writer` | Root-cause analysis (5 Whys) ending in corrective/preventive actions. |
+| `task-breakdown` | Ordered Kanban-ready task list with dependencies, done-when criteria, and estimates. |
+| `estimation-notes` | Estimation notes with scope in/out, breakdown, risks, and confidence. |
+| `weekly-report` | Weekly status report (highlights, shipped, in progress, blockers, next week). |
+| `one-on-one-notes` | 1:1 talking points (wins, challenges, feedback, growth, topics to raise). |
+| `retro-facilitator` | Retrospective (went well / to improve / owned action items) with carry-over check. |
+| `rfc-writer` | RFC proposing a significant change (motivation, proposal, alternatives, rollout, open questions). |
+| `runbook-writer` | Operational runbook (trigger, prerequisites, procedure, verification, rollback, escalation). |
+| `onboarding-guide` | Developer onboarding guide (setup, architecture tour, first tasks, where to ask). |
+| `decision-log` | Lightweight append-only decision log entries (decision, context, consequences). |
+| `handoff-notes` | Handoff notes for the next developer/session (state, done, next steps, gotchas). |
+| `bug-report-writer` | Complete bug report (environment, repro steps, expected vs actual, evidence). |
+| `feature-request-writer` | Feature request (problem, proposed solution, alternatives, out of scope). |
+| `repro-steps-writer` | Minimal deterministic reproduction steps with preconditions and expected/actual. |
+| `debug-notes` | Resumable debugging notes (hypotheses tried, evidence, conclusion, next steps). |
+| `test-plan-writer` | Test plan (scope, test types, cases, entry/exit criteria). |
+| `test-case-writer` | Individual executable test cases (preconditions, steps, expected results, priority). |
+| `readme-writer` | Project README (quickstart, usage, configuration, development, troubleshooting) grounded in the repo. |
+| `api-docs-writer` | API endpoint docs (auth, params, request/response examples, error tables) from code/spec. |
+| `changelog-entry` | Single Keep a Changelog entry for one change/PR/fix. |
+| `migration-guide` | Upgrade/migration guide (breaking changes with before/after, steps, verification, rollback). |
+| `faq-writer` | FAQ question/answer pairs in the asker's words. |
+| `glossary-writer` | Project glossary in ubiquitous language (canonical term + aliases). |
+| `meeting-notes` | Structured meeting notes (decisions, discussion, owned action items). |
+| `action-items-tracker` | Living action-items list (open/blocked/done with owners and due dates). |
+| `email-drafter` | Professional email (subject, purpose-first body, explicit call to action). |
+| `slack-message` | Concise Slack/Teams message (announcement, question, or update patterns). |
+| `escalation-message` | Escalation (impact, timeline, tried, explicit ask with deadline). |
+| `threat-model-notes` | Lightweight STRIDE threat model (assets, boundaries, threats, mitigations). |
+| `perf-investigation` | Performance investigation (baseline, hypotheses, measurements, before/after fixes). |
+| `dependency-update-notes` | Dependency upgrade notes (why, breaking changes, steps, verification, rollback). |
+
 Copy-paste prompts for tools without skill loading live in `prompts/`.
 
 ## Install
