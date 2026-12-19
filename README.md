@@ -62,6 +62,43 @@ Short, single-purpose skills for everyday writing and communication tasks. Each 
 | `perf-investigation` | Performance investigation (baseline, hypotheses, measurements, before/after fixes). |
 | `dependency-update-notes` | Dependency upgrade notes (why, breaking changes, steps, verification, rollback). |
 
+### Linux user skills
+
+Skills for regular Linux administration and daily terminal work. Each outputs exact commands with verification (and rollback where mutating), distro-aware where it matters.
+
+| Skill | Description |
+| --- | --- |
+| `linux-command-explainer` | Explain a command/flags/pipeline part by part, with risks and safer alternatives. |
+| `linux-troubleshooting` | Ordered diagnosis (read-only checks → likely causes → fix → verify/rollback). |
+| `linux-disk-usage` | Find disk consumers (`df`/`du`/`lsof +L1`) and reclaim space in risk order. |
+| `linux-process-manager` | Inspect processes, signal ladder (TERM→KILL), `renice`/`ionice` tuning. |
+| `linux-network-diagnostics` | Layer-by-layer network isolation (link → IP → route → DNS → service). |
+| `linux-service-manager` | systemd status/logs/control, failed units, timers, drop-in overrides. |
+| `linux-user-admin` | Users/groups, sudo/wheel, lock/unlock, safe deletion. |
+| `linux-permissions-helper` | `chmod`/`chown`/ACL fixes; `namei -l` blocker diagnosis, mode decoder. |
+| `linux-package-manager` | apt/dnf/pacman/zypper install/update/search/remove with distro equivalents. |
+| `linux-shell-scripting` | Safe bash scripts (`set -euo pipefail`, quoting, idempotent, `die()` errors). |
+| `linux-cron-scheduler` | Cron/systemd-timer jobs with absolute paths, logging, and `flock` locking. |
+| `linux-log-analyzer` | Filter `journalctl`/logs by time/severity/service and interpret findings. |
+| `linux-backup-planner` | 3-2-1 backups (rsync/restic/Borg) with retention and mandatory restore tests. |
+| `linux-file-search` | `find`/`fd`/`rg` by name/size/time/content, preview-before-delete. |
+| `linux-text-processing` | `grep`/`sed`/`awk`/`jq` pipelines with stage breakdowns and examples. |
+| `linux-ssh-helper` | Key setup, `~/.ssh/config`, tunnels, permissions, `-vvv` debugging. |
+| `linux-firewall-helper` | ufw/firewalld/nftables rules with lockout-safe enable procedure. |
+| `linux-disk-partitioning` | GPT/LVM partitioning, formatting, mounting, UUID-based `fstab`. |
+| `linux-boot-recovery` | Boot-stage diagnosis, live-USB chroot repair, GRUB reinstall, `fsck` safety. |
+| `linux-performance-tuner` | Measured `sysctl`/scheduler tuning, one knob at a time, with rollback. |
+| `linux-security-hardening` | SSH/firewall/fail2ban/audit hardening in risk order, lockout-safe. |
+| `linux-update-maintainer` | Safe upgrades, kernel cleanup, reboot-required checks, unattended updates. |
+| `linux-dotfiles-manager` | Bare-repo dotfiles with install script and secrets exclusion. |
+| `linux-terminal-customizer` | Prompt/colors/tmux customization per shell, backup + revert. |
+| `linux-aliases-cheatsheet` | Grouped shell aliases/functions with safety wrappers. |
+| `linux-env-manager` | Env vars by scope (session/profile/direnv/systemd) with secrets hygiene. |
+| `linux-container-helper` | Docker/Podman inspect/logs/exec/compose and safe cleanup. |
+| `linux-virtualization-helper` | libvirt/KVM lifecycle, snapshots, console access (VirtualBox noted). |
+| `linux-monitoring-helper` | Golden-signal health checks with thresholds and lightweight alerting. |
+| `linux-troubleshooting-report` | Ticket-ready report (checks table, root cause, fix, verification, prevention). |
+
 Copy-paste prompts for tools without skill loading live in `prompts/`.
 
 ## Install
