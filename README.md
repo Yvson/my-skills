@@ -6,7 +6,11 @@ Reusable [Agent Skills](https://agentskills.io/specification) — folders of ins
 
 | Skill | Description |
 | --- | --- |
-| _None yet_ | Add a folder under `skills/` containing a `SKILL.md` file. |
+| `dotnet-layered-cqrs-architecture` | .NET layered/ports-and-adapters + robust DDD + CQRS (MediatR) + EF Core/PostgreSQL + JWT + Testcontainers, Program/Startup host split, outbox/saga/event-sourcing/microservices options, K8s/S3/broker/IaC/CI-CD system blueprint. Includes runnable reference implementation. |
+| `java-spring-layered-cqrs-architecture` | Java/Spring Boot sibling: Modulith events, Spring Data JPA/Flyway, Spring Security JWT, Testcontainers. Includes runnable reference implementation. |
+| `java-quarkus-layered-cqrs-architecture` | Java/Quarkus sibling: Arc CDI + Reactive Messaging, Panache/Flyway, SmallRye JWT, DevServices. Includes runnable reference implementation. |
+
+Copy-paste prompts for tools without skill loading live in `prompts/`.
 
 ## Install
 

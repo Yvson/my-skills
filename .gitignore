@@ -1,0 +1,5 @@
+# Build output from reference implementations
+**/bin/
+**/obj/
+**/target/
+*.class
