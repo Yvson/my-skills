@@ -15,8 +15,7 @@ codebase conflicts with the blueprint, flag the conflict explicitly instead of
 silently following the old code. Event-sourcing, offline queue, saga, EDA, and
 micro-frontends are first-class options of this blueprint (see "Event-driven &
 distributed options" below): present them with trade-offs and implement the
-ones selected for the task. This blueprint is frontend-only — persistence,
-databases, brokers, Kubernetes, and IaC belong to the backend service's blueprint.
+ones selected for the task. This blueprint is frontend-only.
 
 ## Stack
 
@@ -30,7 +29,7 @@ src/application/          CQRS use cases — depends ONLY on domain
 src/domain/               Aggregates + ports (interfaces + InjectionTokens) — ZERO Angular/HttpClient/RxJS dependencies
 src/infrastructure/       HttpClient adapter — depends ONLY on domain
 tests/                      Unit/ + Integration/ (HttpTestingController/MSW)
-docker-compose.yml          local dev only: app + backend stub/MSW (no DB/broker)
+docker-compose.yml          local dev only: app + backend stub/MSW
 ```
 
 Rules: Domain → nothing. Application → Domain only (no Angular/HTTP/Infrastructure).
@@ -176,8 +175,8 @@ Adoption checklist: domain events after save → offline queue + flusher → ver
 ## Frontend deployment notes (skill §13, condensed)
 
 - **Hosting:** static host/CDN or `nginx:alpine` container serving the `ng build` output; immutable build artifact promoted preview → staging → production; SPA fallback routing; health check on `/`.
-- **Gateway:** backend-owned — the frontend calls versioned APIs with auth + `correlationId` and handles 401/403/429 as typed errors.
-- **Storage:** no client DB; files via backend presigned URLs behind `FileStoragePort`; client owns only query caches, signal stores, and optionally the IndexedDB queue/event store.
+- **API consumption:** versioned APIs called with auth + `correlationId`; 401/403/429 handled as typed errors.
+- **Storage:** files via backend presigned URLs behind `FileStoragePort`; client owns query caches, signal stores, and optionally the IndexedDB queue/event store.
 - **Secrets:** hosting secret store → runtime config; public config only in bundles; never commit secrets or bake them into bundles.
 - **Observability:** OpenTelemetry browser + structured logs + Sentry; `correlationId` end-to-end; SLO alerts with runbooks.
 - **CI/CD:** lint/typecheck/test/build → preview deploy → promote same artifact → rollback = previous build (IndexedDB queues survive deploys).

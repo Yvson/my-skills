@@ -23,12 +23,11 @@ metadata:
 >
 > **Scope — frontend only.** This blueprint covers the browser client: UI,
 > client-side domain model, use cases, and the HTTP boundary to a backend.
-> Persistence, databases, brokers, Kubernetes, and IaC belong to the backend
-> service's own blueprint (the .NET/Java/Python siblings) — §10/§13 here are
-> the frontend analogues (offline queues, multi-step flows, micro-frontends),
-> not server infrastructure. There is no `references/` or `reference-impl/`
-> companion for this skill by design; the code sketches in §3/§6/§10 are the
-> copy-ready material. CQRS-lite (command/query separation) is a pattern inside this blueprint (§0, §10), not part of the skill name — the backend owns persistence, so there is no separate read/write store on the client.
+> §10/§13 here are the frontend analogues (offline queues, multi-step flows,
+> micro-frontends). The code sketches in §3/§6/§10 are the copy-ready material.
+> CQRS-lite (command/query separation) is a pattern inside this blueprint
+> (§0, §10), not part of the skill name — there is no separate read/write
+> store on the client.
 
 ## 0. Pattern inventory — what this blueprint includes
 
@@ -44,14 +43,10 @@ metadata:
 | Saga / Process Manager | ✅ Yes (available) | Orchestrated multi-step flows (multi-step forms, checkout, publish wizards) with persisted step state, compensations, timeouts. Full implementation in §10.4. |
 | Micro-frontends | ✅ Yes (available) | Module Federation deployment of this same layering per bounded context: independent deploy, integration via events/props contracts, shared design system only. Full implementation in §10.6. |
 | Event-Driven Architecture | ✅ Yes (available) | Domain events in-process via a simple event bus (§10.1) plus integration events over WebSocket/SSE/polling with idempotent consumers (§10.3). |
-| Testcontainers | ❌ No | Frontend tests run in jsdom + `HttpTestingController`/MSW against a mocked HTTP boundary; no real backend container (§8). |
 | Vertical-slice-ish feature folders | ✅ Yes | `command/query/handler/validator/mapper/response` grouped by aggregate inside Application; components grouped by feature inside `app/features/`. |
 | Standalone components / functional guards | ✅ Yes | Standalone components (no NgModules) for UI; functional `CanActivateFn` guards + functional interceptors as thin inbound adapters mirroring controllers (§3, §4.4). |
-| Kubernetes deployment | ❌ No (out of scope) | The Angular app is deployed as a static bundle (CDN, or a Node/nginx container behind the platform team's gateway); see §13 for the frontend deployment notes only. |
 | Object storage (S3-compatible) | ✅ Yes (available) | File upload/download via a Domain port + Infrastructure adapter (presigned URLs from the backend); §13.4. |
-| API gateway / ingress | ❌ No (out of scope) | Backend gateway is the backend blueprint's concern; the frontend only consumes versioned APIs (§13.3 note). |
 | Observability | ✅ Yes | OpenTelemetry browser SDK, `ErrorHandler` + Sentry, structured client logs. §13.6. |
-| Infrastructure as Code | ❌ No (out of scope) | Hosting/IaC belongs to the platform/backend blueprint; §13.7 is a pointer only. |
 | CI/CD delivery | ✅ Yes | Lint/typecheck/test/build → preview deploy → promote. §13.8. |
 | Linting & formatting | ✅ Yes | `angular-eslint` + Prettier; boundary rules enforce §2. §8.1. |
 | Styling (TailwindCSS) | ✅ Yes | TailwindCSS v4 (or SCSS + design tokens), dark mode via `class` strategy. §8.1. |
@@ -94,7 +89,7 @@ silently omit them: state which options are in play for the task at hand.
 ├── .prettierrc                           # formatting (§8.1)
 ├── .browserslistrc                       # browser support matrix (§8.1)
 ├── angular.json                          # CLI workspace config (build/serve/test targets)
-├── docker-compose.yml                    # local dev only: app + backend stub/MSW (§13.9) — no DB/broker
+├── docker-compose.yml                    # local dev only: app + backend stub/MSW (§13.9)
 ├── infra/                                # 🛠️ Platform pointers (§13) — not imported by any package
 │   └── README.md                         #   hosting notes; real IaC lives in the backend/platform repo
 ├── src/
@@ -258,7 +253,7 @@ export class Post extends AggregateRoot {
 | Cross-aggregate rules | Domain service | Tag resolution/dedup |
 | Input shape | Zod validators (+ reactive-form validators) | Required fields, max lengths — fast feedback at the form/component edge |
 | Authorization / visibility | Route guards + query handlers | Roles at edge; Admin=all / User=own / Anonymous=published in handlers |
-| Server constraints | Backend API + DB checks | Column types/lengths, unique indexes, FKs (backend blueprint) |
+| Server constraints | Backend API checks | Field types/lengths, uniqueness, referential rules enforced by the API |
 
 Validators mirror aggregate invariants for early errors — the aggregate remains final authority.
 
@@ -909,7 +904,7 @@ Adoption checklist (in order; stop at the step your need actually requires):
 - Optional (§8.1): `$localize`/Transloco · `@angular/service-worker` (PWA) · feature-flag + analytics ports · `openapi-typescript`/`ng-openapi-gen` codegen · Nx workspace · Storybook.
 - Delivery: `ng build` → static bundle (CSR default; prerendered/SSR routes per §4.6) → preview deploy → promote (§13.8); Docker image (nginx:alpine serving the bundle) when self-hosting.
 - Optional (§10): `idb` (IndexedDB) · WebSocket/SSE client · Module Federation (`@angular-architects/module-federation`).
-- Platform (§13): hosting (CDN/static host or nginx container) · OpenTelemetry browser + Sentry · GitHub Actions → preview → production. No K8s/IaC in this blueprint — see §13 notes.
+- Platform (§13): hosting (CDN/static host or nginx container) · OpenTelemetry browser + Sentry · GitHub Actions → preview → production.
 
 ## 12. Agent checklist (apply on every task in projects using this blueprint)
 
@@ -929,9 +924,9 @@ Adoption checklist (in order; stop at the step your need actually requires):
 - [ ] Offer the §10 options (domain events, offline queue, EDA consumers, saga, event sourcing, micro-frontends) with trade-offs and implement the developer's selection in the §10.7 adoption order; keep the dispatch as the boundary (queue/saga rows join it, HTTP publishing never does).
 - [ ] For multi-remote systems, apply §13: every remote independently deployable with its own `ErrorHandler`, session-only auth, contracts package, telemetry wired, preview deploys with rollback.
 
-## 13. System & Infrastructure Blueprint — frontend deployment notes (no backend infra)
+## 13. System & Infrastructure Blueprint — frontend deployment notes
 
-§0–§12 define how one app is built. This section defines how a **complete frontend system** is run: hosting topology, deployment, gateway notes, data/storage operations, secrets, observability, CI/CD, resilience, and local development. It applies when the developer selects the micro-frontends option (§10.6); a single-app deployment uses only §13.8 (CI/CD) and §13.9 (local dev) subsets. **Backend infrastructure (databases, brokers, Kubernetes, IaC) is out of scope** — it belongs to the backend service's blueprint (the .NET/Java/Python siblings); this section covers only what the frontend owns.
+§0–§12 define how one app is built. This section defines how a **complete frontend system** is run: hosting topology, deployment, API consumption, data/storage operations, secrets, observability, CI/CD, resilience, and local development. It applies when the developer selects the micro-frontends option (§10.6); a single-app deployment uses only §13.8 (CI/CD) and §13.9 (local dev) subsets.
 
 **Reference topology**
 
@@ -940,7 +935,7 @@ flowchart TD
     CLIENT["Browsers / clients"] --> CDN["CDN / hosting edge<br/>TLS · static assets"]
     CDN --> APP1["App A<br/>Angular · standalone components + signals"]
     CDN --> APP2["App B (remote)<br/>Angular · Module Federation"]
-    APP1 --> GW["Backend API gateway<br/>(backend-owned, §13.3 note)"]
+    APP1 --> GW["Backend API<br/>versioned HTTP (§13.3)"]
     APP2 --> GW
     APP1 -.-> IDP["External identity provider<br/>session/JWT issuer (validated server-side, §3)"]
     APP2 -.-> IDP
@@ -949,7 +944,7 @@ flowchart TD
 ```
 
 System invariants:
-- **No remote reaches another remote's store, cache, or internal state.** Cross-boundary facts flow only via §10.2/§10.3 (queue/events) or versioned synchronous APIs through the backend gateway.
+- **No remote reaches another remote's store, cache, or internal state.** Cross-boundary facts flow only via §10.2/§10.3 (queue/events) or versioned synchronous APIs.
 - **Every remote is independently deployable** (§13.2): own build, own bundle, own `ErrorHandler` (§4.2).
 - **Configuration is environment-injected, secrets are never in client bundles** (§13.5); the same build runs in every environment (12-factor).
 - **Every hop is observable**: `correlationId` (§10) propagates dispatch → HTTP → backend → logs/traces (§13.6).
@@ -962,9 +957,9 @@ system-root/
 │   ├── app-a/            # full §2 solution (domain/application/infrastructure/app/tests/contracts)
 │   └── app-b/            # ...
 ├── infra/
-│   └── README.md         # hosting pointers only — real IaC lives in the backend/platform repo (§13.7)
+│   └── README.md         # hosting notes (§13.7)
 ├── .github/workflows/    # per-app CI + system CD (§13.8)
-└── docker-compose.yml    # §13.9 — full local system (backend stub/MSW; no DB/broker)
+└── docker-compose.yml    # §13.9 — full local system (backend stub/MSW)
 ```
 
 Environments: `preview` → `staging` → `production`, promoted by build artifact (§13.8), never by rebuilding. Each environment gets its own API base URL and session domain — no shared mutable state between envs.
@@ -983,17 +978,17 @@ Package with a static host/CDN or an `nginx:alpine` container serving the `ng bu
 
 Graceful shutdown: the host drains in-flight requests on deploy; the offline flusher (§10.2) pauses and resumes on the new build — queued mutations persist in IndexedDB across deploys.
 
-### 13.3 API gateway / ingress (backend-owned — pointer only)
+### 13.3 API consumption
 
-The backend API gateway (TLS, routing, rate limiting, auth pass-through) is owned by the backend blueprint (§13.3 of the .NET/Java/Python siblings). The frontend's obligations are only: call versioned APIs (`/api/v1/...`) with auth + `correlationId` headers, tolerate 401/403/429 with typed errors (§7), and never assume gateway internals. CORS is configured once at the backend edge — the frontend never works around it with permissive proxies beyond a dev-only `proxy.conf.json` entry.
+Call versioned APIs (`/api/v1/...`) with auth + `correlationId` headers; tolerate 401/403/429 with typed errors (§7); never assume API internals beyond the contract. CORS is configured once at the API edge — the frontend never works around it with permissive proxies beyond a dev-only `proxy.conf.json` entry.
 
 ### 13.4 Data & object-storage operations (frontend slice)
 
-**Databases/brokers:** none on the client — server state lives behind the backend API (§3 Infrastructure). The client owns only: query/facade caches (ephemeral), signal stores (ephemeral), and optionally the IndexedDB offline queue/event store (§10.2/§10.5).
+**Client-owned state:** query/facade caches (ephemeral), signal stores (ephemeral), and optionally the IndexedDB offline queue/event store (§10.2/§10.5). Server state lives behind the backend API (§3 Infrastructure).
 
 **Object storage (S3-compatible, via backend):** files are uploaded/downloaded through backend-issued presigned URLs.
 - **Port + adapter:** Domain defines `FileStoragePort` (put/get/delete/presign); Infrastructure implements it over the backend API (which mints presigned URLs). Application never references S3 directly.
-- **Bucket per service** (backend-owned); the frontend stores only metadata (key, content-type, owner) returned by the API.
+- **Bucket per service**; the frontend stores only metadata (key, content-type, owner) returned by the API.
 - **Access pattern:** request a presigned URL from the owning service (short expiry) → upload/download bytes directly → confirm completion via the API. Bytes never proxy through the Angular app. Validate content-type/size client-side before upload and server-side on completion.
 
 ### 13.5 Configuration & secrets
@@ -1009,9 +1004,9 @@ The backend API gateway (TLS, routing, rate limiting, auth pass-through) is owne
 - **Logs:** structured client logs → Sentry/Logflare/CloudWatch; every log line carries `correlationId`, app, version; no PII/secrets in logs.
 - **SLOs & alerts:** per-app availability/latency SLOs with error-budget alerts; alerts on JS error spikes, queue-age breach, hydration failures. Runbooks linked from every alert. Health endpoint (§13.2) feeds uptime checks.
 
-### 13.7 Infrastructure as Code (pointer only)
+### 13.7 Hosting configuration
 
-Hosting/IaC (CDN, DNS, WAF, nginx config) is owned by the platform/backend repo — this blueprint does not define Terraform/Pulumi modules. The frontend repo owns only: `angular.json` build config, environment file declarations (`.env.example` with public names only), and the CI workflow (§13.8). If the team self-hosts, the container/K8s manifests live with the platform team's IaC and follow the backend sibling's §13.7.
+The frontend repo owns: `angular.json` build config, environment file declarations (`.env.example` with public names only), and the CI workflow (§13.8). Hosting settings (CDN, DNS, WAF, nginx config) are declared alongside the app config; self-hosted deployments use the nginx container (§13.2).
 
 ### 13.8 CI/CD & release strategy
 
@@ -1024,25 +1019,25 @@ Preview environments (per-PR URLs with ephemeral backend stub) are recommended f
 
 ### 13.9 Local development (full system)
 
-`docker-compose.yml` at the system root (§13.1) runs: each app (built from its Dockerfile, or `ng serve` natively), the backend stub or MSW-backed mock API, and optionally the identity provider stub. Per-app compose files may exist for isolated work; the root compose is the source of truth for "run the whole system". `HttpTestingController`/MSW (§8) remains the test-time equivalent — same contract, no compose needed in CI. No PostgreSQL/broker containers: persistence is the backend's concern.
+`docker-compose.yml` at the system root (§13.1) runs: each app (built from its Dockerfile, or `ng serve` natively), the backend stub or MSW-backed mock API, and optionally the identity provider stub. Per-app compose files may exist for isolated work; the root compose is the source of truth for "run the whole system". `HttpTestingController`/MSW (§8) remains the test-time equivalent — same contract, no compose needed in CI.
 
 ### 13.10 Resilience & security baseline (all apps)
 
-- **Resilience:** timeouts on every outbound call (`timeout()` operator); bounded retries with jittered backoff for idempotent reads/queued mutations (never retry non-idempotent writes without §10.3 dedupe/`Idempotency-Key`); circuit breaking is backend-owned — the client surfaces 503s as typed errors with retry affordances; bulkheads (separate query/mutation paths, separate flusher loop §10.2).
-- **Security:** TLS everywhere (hosting edge terminates external); Content-Security-Policy + security headers at the host/nginx layer; httpOnly session cookies (never tokens in `localStorage`); least-privilege env vars per app; dependency scanning (Dependabot/Renovate) + `pnpm audit`; audit logging of authZ denials client-side (backend remains authoritative).
-- **Data protection:** no PII/secrets in logs or IndexedDB queues beyond the mutation payload itself; retention/GDPR deletion flows are backend-driven (client clears caches/queues on logout §10.2).
+- **Resilience:** timeouts on every outbound call (`timeout()` operator); bounded retries with jittered backoff for idempotent reads/queued mutations (never retry non-idempotent writes without §10.3 dedupe/`Idempotency-Key`); the client surfaces 503s as typed errors with retry affordances; bulkheads (separate query/mutation paths, separate flusher loop §10.2).
+- **Security:** TLS everywhere (hosting edge terminates external); Content-Security-Policy + security headers at the host/nginx layer; httpOnly session cookies (never tokens in `localStorage`); least-privilege env vars per app; dependency scanning (Dependabot/Renovate) + `pnpm audit`; audit logging of authZ denials client-side.
+- **Data protection:** no PII/secrets in logs or IndexedDB queues beyond the mutation payload itself; retention/GDPR deletion flows run through the API (client clears caches/queues on logout §10.2).
 
 ### 13.11 System checklist (multi-remote projects)
 
 - [ ] Topology (§13.1): apps/remotes, API base URLs, session domains — no shared mutable state across remotes.
 - [ ] Hosting (§13.2): build artifact, SPA fallback, health check, CDN caching, remote version pinning per app.
-- [ ] Gateway (§13.3): backend-owned — frontend calls versioned APIs with auth + `correlationId`, handles 401/403/429 as typed errors.
-- [ ] Data ops (§13.4): no client DB; presigned-URL uploads via `FileStoragePort`; IndexedDB queue/event store lifecycle (§10.2/§10.5).
+- [ ] API consumption (§13.3): versioned APIs called with auth + `correlationId`; 401/403/429 handled as typed errors.
+- [ ] Data ops (§13.4): presigned-URL uploads via `FileStoragePort`; IndexedDB queue/event store lifecycle (§10.2/§10.5).
 - [ ] Secrets (§13.5): hosting secret store → runtime config; public config only in bundles; nothing sensitive in git/bundles; rotation windows defined.
 - [ ] Observability (§13.6): OTel traces, structured logs end-to-end, dashboards, SLO alerts with runbooks.
-- [ ] IaC (§13.7): pointer only — hosting config in `angular.json` + CI; real IaC in the platform repo.
+- [ ] Hosting config (§13.7): `angular.json` + env declarations + CI workflow in the frontend repo.
 - [ ] CI/CD (§13.8): lint/typecheck/test/build, preview deploy, promote same artifact, rollback rehearsed.
 - [ ] Local dev (§13.9): root compose runs the full system; `HttpTestingController`/MSW in CI mirrors the contract.
 - [ ] Resilience/security (§13.10): timeouts/retries/idempotency keys, CSP/security headers, httpOnly cookies, dependency scanning.
-- [ ] Load testing: bundle-size budgets + Lighthouse CI in CI (no k6 — that targets backend APIs).
-- [ ] Drills & cost: rollback/queue-replay drills rehearsed quarterly, per-app cost tags + budget alerts, multi-region decision documented (hosting-owned).
+- [ ] Load testing: bundle-size budgets + Lighthouse CI in CI.
+- [ ] Drills & cost: rollback/queue-replay drills rehearsed quarterly, per-app cost tags + budget alerts, multi-region decision documented.
