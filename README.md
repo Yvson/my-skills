@@ -137,6 +137,33 @@ Skills for understanding code, generating artifacts, Git workflows, quality/secu
 | `study-plan-writer` | Study plan in prerequisite order with checkpoints and time budget. |
 | `expense-report-writer` | Itemized expense report with exact totals and business purposes. |
 
+### Repo hygiene, product & content skills
+
+Skills for repo setup files, naming/docs polish, product planning, vendor/cost decisions, and incident/content communication.
+
+| Skill | Description |
+| --- | --- |
+| `gitignore-writer` | Stack-accurate `.gitignore` (secrets first) grounded in the actual repo. |
+| `env-example-writer` | `.env.example` derived from code reads with safe dummy values. |
+| `license-picker` | License recommendation (MIT/Apache/GPL/proprietary) from project goals. |
+| `contributing-guide-writer` | `CONTRIBUTING.md` (setup, workflow, style, testing, review expectations). |
+| `code-of-conduct-writer` | Contributor Covenant `CODE_OF_CONDUCT.md` with enforcement contacts. |
+| `changelog-initializer` | Bootstrap `CHANGELOG.md` (Keep a Changelog), backfilled from git tags only. |
+| `semver-advisor` | Next-version decision (major/minor/patch) per change with bump steps. |
+| `api-versioning-advisor` | API versioning strategy (URI/header/media-type) + deprecation lifecycle. |
+| `error-message-writer` | User-facing errors (what/why/next) without leaking internals. |
+| `log-message-writer` | Structured log lines (level, event, fields, correlation ID, no PII). |
+| `naming-advisor` | Names for code/concepts in ubiquitous language and repo conventions. |
+| `comment-writer` | Why-comments (constraints, workarounds); deletes restating comments. |
+| `docstring-writer` | Docstrings/JSDoc/XML docs in the language's native convention. |
+| `user-story-writer` | User stories (As a… I want… so that…) with acceptance criteria. |
+| `acceptance-criteria-writer` | Testable Given/When/Then or checklist criteria per story. |
+| `scope-creep-detector` | Request vs original scope diff with priced additions and verdict. |
+| `decision-matrix-writer` | Weighted decision matrix with evidence-scored cells and sensitivity note. |
+| `vendor-evaluation` | Vendor/tool comparison (fit, total cost, lock-in, exit plan). |
+| `cost-estimation-notes` | Cloud/infra cost ranges with assumptions, drivers, and sensitivity. |
+| `incident-communication-writer` | Status-page incident updates (impact, status, next-update time). |
+
 Copy-paste prompts for tools without skill loading live in `prompts/`.
 
 ## Install
