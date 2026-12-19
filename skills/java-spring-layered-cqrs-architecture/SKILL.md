@@ -1,6 +1,9 @@
 ---
 name: java-spring-layered-cqrs-architecture
 description: Generic Java/Spring Boot architecture blueprint — layered/ports-and-adapters, robust DDD (rich aggregates, value objects, invariants, domain services), CQRS with Spring Modulith/application events + Mediation via command handlers, Spring Data JPA/PostgreSQL, Spring Security JWT, Testcontainers, and the Application/Configuration host split. Use when scaffolding a new Spring Boot API, adding a feature slice (Command/Query/Handler/Validator/Mapper/Response), wiring @SpringBootApplication/Configuration composition, reviewing layer boundaries, or deciding whether to adopt event-sourcing, outbox, saga/process-manager, or microservices.
+metadata:
+  namespace: java-spring
+  topic: layered-cqrs-architecture
 ---
 
 # Java Spring Boot Layered CQRS Architecture Blueprint

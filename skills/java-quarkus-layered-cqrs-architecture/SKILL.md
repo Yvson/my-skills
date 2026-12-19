@@ -1,6 +1,9 @@
 ---
 name: java-quarkus-layered-cqrs-architecture
 description: Generic Java/Quarkus architecture blueprint — layered/ports-and-adapters, robust DDD (rich aggregates, value objects, invariants, domain services), CQRS with Quarkus Arc CDI + messaging, Hibernate ORM with Panache/PostgreSQL, SmallRye JWT, Testcontainers/DevServices, and the QuarkusApplication/@ApplicationScoped host split. Use when scaffolding a new Quarkus API, adding a feature slice (Command/Query/Handler/Validator/Mapper/Response), wiring Quarkus main/config composition, reviewing layer boundaries, or deciding whether to adopt event-sourcing, outbox, saga/process-manager, or microservices.
+metadata:
+  namespace: java-quarkus
+  topic: layered-cqrs-architecture
 ---
 
 # Java Quarkus Layered CQRS Architecture Blueprint

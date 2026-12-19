@@ -1,6 +1,9 @@
 ---
 name: dotnet-layered-cqrs-architecture
 description: Generic .NET architecture blueprint — layered/ports-and-adapters, robust DDD (rich aggregates, value objects, invariants, domain services), CQRS with MediatR, Repository+UnitOfWork, EF Core/PostgreSQL, JWT, Testcontainers, and the Program.cs/Startup.cs host split. Use when scaffolding a new .NET API, adding a feature slice (Request/Handler/Validator/Mapper/Response), wiring Program/Startup or minimal-hosting composition, reviewing layer boundaries, or deciding whether to adopt event-sourcing, outbox, saga/process-manager, or microservices.
+metadata:
+  namespace: dotnet
+  topic: layered-cqrs-architecture
 ---
 
 # .NET Layered CQRS Architecture Blueprint
