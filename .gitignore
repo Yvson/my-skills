@@ -7,3 +7,11 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+
+# Node / JVM / PHP build artifacts from reference implementations
+node_modules/
+dist/
+.gradle/
+build/
+vendor/
+*.tsbuildinfo

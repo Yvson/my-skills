@@ -11,7 +11,7 @@ metadata:
 > Generic, project-agnostic blueprint for Gin APIs (Go 1.22+, PostgreSQL). Sibling of `dotnet-layered-cqrs-architecture`, `java-spring-layered-cqrs-architecture`, `java-quarkus-layered-cqrs-architecture`, `python-flask-layered-cqrs-architecture`, and `python-fastapi-layered-cqrs-architecture` — same architecture, Go idioms.
 > Replace `{project}` with the target name everywhere.
 > A copy-paste prompt distilled from this skill lives at
-> `~/.copilot/prompts/python-fastapi-layered-cqrs-architecture.prompt.md` (user-level) —
+> `~/.copilot/prompts/go-gin-layered-cqrs-architecture.prompt.md` (user-level) —
 > keep the two in sync; this file wins on conflict.
 >
 > **Companion files** (same folder as this SKILL.md): `references/` holds copy-ready

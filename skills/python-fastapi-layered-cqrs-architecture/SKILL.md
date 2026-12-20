@@ -11,8 +11,8 @@ metadata:
 > Generic, project-agnostic blueprint for FastAPI APIs (Python 3.12+, PostgreSQL). Sibling of `dotnet-layered-cqrs-architecture`, `java-spring-layered-cqrs-architecture`, `java-quarkus-layered-cqrs-architecture`, and `python-flask-layered-cqrs-architecture` — same architecture, FastAPI idioms.
 > Replace `{project}` with the target name everywhere.
 > A copy-paste prompt distilled from this skill lives at
-> `~/.copilot/prompts/python-fastapi-layered-cqrs-architecture.prompt.md` (user-level) —
-> keep the two in sync; this file wins on conflict.
+> `~/.copilot/prompts/python-fastapi-layered-cqrs-architecture.prompt.md` (user-level) and
+> `prompts/python-fastapi-layered-cqrs-architecture.prompt.md` (repo) — keep the two in sync; this file wins on conflict.
 >
 > **Companion files** (same folder as this SKILL.md): `references/` holds copy-ready
 > manifests — `helm-chart/` (§13.2), `k8s/base/` Gateway API + cert-manager (§13.3),
