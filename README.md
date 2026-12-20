@@ -2,14 +2,29 @@
 
 Reusable [Agent Skills](https://agentskills.io/specification) — folders of instructions, scripts, and resources that AI agents (GitHub Copilot, Claude Code, Codex, and other skills-compatible clients) load on demand.
 
-## Skills
+## Software Architecture Skills
+
+Ecosystem blueprints (layered/ports-and-adapters + robust DDD + CQRS, with outbox/saga/event-sourcing/microservices options and a K8s/S3/broker/IaC/CI-CD system blueprint) plus cross-cutting architecture guides.
 
 | Skill | Description |
 | --- | --- |
+| `clean-architecture-decision-guide` | Cross-cutting decision guide: layered vs hexagonal vs onion vs CQRS-lite, DDD depth, distribution depth, monolith vs microservices — with decision questions, matrix, anti-patterns, and ADR template. |
+| `microservices-architecture` | Cross-cutting microservices blueprint: bounded-context decomposition, database-per-service, gateway/discovery, sync vs async communication, outbox/saga, resilience, observability, K8s/GitOps deployment, strangler-fig migration. |
+| `event-driven-architecture` | Cross-cutting EDA blueprint: domain vs integration events, transactional outbox, idempotent consumers/dedupe, event sourcing with projections/upcasters, saga orchestration vs choreography, ordering, DLQ. |
 | `dotnet-layered-cqrs-architecture` | .NET layered/ports-and-adapters + robust DDD + CQRS (MediatR) + EF Core/PostgreSQL + JWT + Testcontainers, Program/Startup host split, outbox/saga/event-sourcing/microservices options, K8s/S3/broker/IaC/CI-CD system blueprint. Includes runnable reference implementation. |
 | `java-spring-layered-cqrs-architecture` | Java/Spring Boot sibling: Modulith events, Spring Data JPA/Flyway, Spring Security JWT, Testcontainers. Includes runnable reference implementation. |
 | `java-quarkus-layered-cqrs-architecture` | Java/Quarkus sibling: Arc CDI + Reactive Messaging, Panache/Flyway, SmallRye JWT, DevServices. Includes runnable reference implementation. |
+| `kotlin-spring-layered-cqrs-architecture` | Kotlin/Spring Boot sibling: coroutines, Spring Data JPA/Flyway, Modulith events, Testcontainers. |
 | `python-flask-layered-cqrs-architecture` | Python/Flask sibling: hand-rolled handlers, SQLAlchemy/Alembic, Flask-JWT-Extended, Testcontainers. Includes runnable reference implementation. |
+| `python-fastapi-layered-cqrs-architecture` | Python/FastAPI sibling: async handlers, SQLAlchemy/Alembic, Pydantic, JWT, Testcontainers. |
+| `go-layered-cqrs-architecture` | Go sibling: hand-rolled mediator, sqlc/GORM over PostgreSQL, JWT, Testcontainers, main/composition split. |
+| `go-gin-layered-cqrs-architecture` | Go/Gin sibling: Gin adapters, hand-rolled mediator, GORM/sqlc, JWT, Testcontainers. |
+| `rust-layered-cqrs-architecture` | Rust sibling: hand-rolled mediator, sqlx/Diesel over PostgreSQL, JWT, Testcontainers. |
+| `rust-axum-layered-cqrs-architecture` | Rust/Axum sibling: Axum adapters, tower middleware, sqlx, JWT, Testcontainers. |
+| `typescript-node-layered-cqrs-architecture` | TypeScript/Node.js backend sibling: hand-rolled mediator, Prisma/Drizzle, Zod, JWT, Testcontainers. |
+| `node-express-layered-cqrs-architecture` | Node.js/Express sibling: Express adapters, hand-rolled mediator, ORM over PostgreSQL, JWT, Testcontainers. |
+| `typescript-nestjs-layered-cqrs-architecture` | TypeScript/NestJS sibling: Nest modules as composition root, CQRS module, Prisma/TypeORM, JWT, Testcontainers. |
+| `php-laravel-layered-cqrs-architecture` | PHP/Laravel sibling: Eloquent, queues/events, Sanctum JWT, Pest/PHPUnit, Testcontainers. |
 | `typescript-nextjs-architecture` | TypeScript/React/Next.js frontend sibling (frontend-only): App Router composition split, hand-rolled mediator, TanStack Query/Zustand, Zod, MSW tests, offline-queue/saga/event-sourcing/micro-frontend options. No backend persistence/infra. |
 | `typescript-angular-architecture` | TypeScript/Angular frontend sibling (frontend-only): standalone components + signals, bootstrapApplication/app.config composition split, hand-rolled mediator, HttpClient, Zod, HttpTestingController/MSW tests, offline-queue/saga/event-sourcing/micro-frontend options. No backend persistence/infra. |
 
